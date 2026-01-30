@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relra | Gamer Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#050510;color:#fff;overflow:hidden}
+
+/* RGB BORDER */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  border:4px solid transparent;
+  border-image:linear-gradient(90deg,#ff004c,#00f7ff,#6a00ff,#00ff9d) 1;
+  animation:hue 6s linear infinite;
+  pointer-events:none;
+  z-index:9999;
+}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+
+/* PARTICLES */
+#particles{position:fixed;inset:0;z-index:-2}
+
+/* INTRO */
+#intro{
+  position:fixed;inset:0;
+  background:radial-gradient(circle,#111,#000);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9998;
+}
+#typing{
+  font-size:3em;
+  margin-bottom:30px;
+  border-right:3px solid #00f7ff;
+  padding-right:6px;
+  animation:blink .7s infinite;
+}
+@keyframes blink{50%{border-color:transparent}}
+#intro button{
+  padding:15px 45px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#6a00ff,#00f7ff);
+  color:#fff;
+  font-size:1.1em;
+  cursor:pointer;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:20px;left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:15px;
+  z-index:1000;
+}
+nav button{
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  background:#222;
+  color:#fff;
+}
+nav button.active{
+  background:#00f7ff;
+  color:#000;
+}
+
+/* PAGE */
+.page{
+  display:none;
+  padding:130px 8% 80px;
+}
+.page.active{display:block}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+.gallery img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:18px;
+  cursor:pointer;
+  transition:.4s;
+  box-shadow:0 0 25px #00f7ff55;
+}
+.gallery img:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 40px #00f7ff;
+}
+
+/* LIGHTBOX */
+.lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.92);
+  justify-content:center;
+  align-items:center;
+  z-index:3000;
+}
+.lightbox img{max-width:90%;max-height:90%;border-radius:20px}
+.lightbox span{
+  position:absolute;
+  top:20px;right:30px;
+  font-size:40px;
+  cursor:pointer;
+}
+
+/* MUSIC BTN */
+#musicBtn{
+  position:fixed;
+  bottom:20px;right:20px;
+  padding:12px 20px;
+  border:none;
+  border-radius:50px;
+  background:#00f7ff;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:1500;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- INTRO -->
+<div id="intro">
+  <div id="typing"></div>
+  <button onclick="startSite()">LANJUTKAN</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <button id="btn-try" class="active" onclick="showPage('try')">🎧 Try Hard</button>
+  <button id="btn-mabar" onclick="showPage('mabar')">❤️ Mabar</button>
+</nav>
+
+<!-- MUSIC -->
+<audio id="bgm" loop preload="auto">
+  <source src="./bgm.mp3" type="audio/mpeg">
+</audio>
+
+<!-- TRY HARD -->
+<section id="try" class="page active">
+  <h2>🎧 Try Hard Moment</h2><br><br>
+  <div class="gallery">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-854260fa-c1b6-4356-9353-d2d685b87f9b.png" onclick="openImg(this.src)">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-780771c2-5d37-45ec-a4f0-27a70aa8572b.jpg" onclick="openImg(this.src)">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-8c6e89df-6560-4b40-a94e-2703d2ca3e6a.jpg" onclick="openImg(this.src)">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-93cfb6b1-896b-4ddc-9634-16f3cff687fe.jpg" onclick="openImg(this.src)">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-387a9209-20e0-459d-b8af-3a34cfee8940.jpg" onclick="openImg(this.src)">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-a76304ab-654a-42a9-9050-64de94521b14.jpg" onclick="openImg(this.src)">
+  </div>
+</section>
+
+<!-- MABAR -->
+<section id="mabar" class="page">
+  <h2>❤️ Mabar With My Girl</h2><br><br>
+  <div class="gallery">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-c6dbbc7d-6ebd-40cc-9f40-e839947dbc47.jpg" onclick="openImg(this.src)">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-e1f6f27a-ba40-4f0a-9348-a0ed8b3e08ff.jpg" onclick="openImg(this.src)">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-a9c0ee8e-eea8-4c39-80b8-716d206b7a63.jpg" onclick="openImg(this.src)">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-ce1dc7a3-e7a0-4482-abbb-698afb4de486.jpg" onclick="openImg(this.src)">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-5426d7fe-0175-448b-991a-2cfa8d7b41d4.jpg" onclick="openImg(this.src)">
+    <img src="https://cdn.phototourl.com/uploads/2026-01-30-f6a757a1-1259-4860-b873-5e8d57636c40.jpg" onclick="openImg(this.src)">
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeImg()">
+  <span>&times;</span>
+  <img id="lightbox-img">
+</div>
+
+<script>
+/* TYPING */
+const text="RELRA GAMER ZONE";
+let i=0;
+(function typing(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text[i++];
+    setTimeout(typing,120);
+  }
+})();
+
+/* START */
+function startSite(){
+  document.getElementById("intro").style.display="none";
+  document.body.style.overflow="auto";
+  const bgm=document.getElementById("bgm");
+  bgm.volume=0.4;
+  bgm.play().then(()=>{
+    document.getElementById("musicBtn").innerText="MUTE";
+  }).catch(()=>{});
+}
+
+/* MUSIC */
+function toggleMusic(){
+  const bgm = document.getElementById("bgm");
+  const btn = document.getElementById("musicBtn");
+
+  if(bgm.paused){
+    bgm.play().then(()=>{
+      btn.innerText="MUTE";
+    }).catch(()=>{
+      alert("Klik tombol sekali lagi 🔊");
+    });
+  }else{
+    bgm.pause();
+    btn.innerText="PLAY MUSIC";
+  }
+}
+
+/* PAGE */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('btn-'+id).classList.add('active');
+}
+
+/* LIGHTBOX */
+function openImg(src){
+  document.getElementById("lightbox").style.display="flex";
+  document.getElementById("lightbox-img").src=src;
+}
+function closeImg(){
+  document.getElementById("lightbox").style.display="none";
+}
+
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let w,h,p=[];
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
+onresize=resize;resize();
+for(let i=0;i<90;i++){
+  p.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+1,dx:(Math.random()-.5)*.6,dy:(Math.random()-.5)*.6});
+}
+(function anim(){
+  ctx.clearRect(0,0,w,h);
+  p.forEach(a=>{
+    ctx.beginPath();
+    ctx.arc(a.x,a.y,a.r,0,Math.PI*2);
+    ctx.fillStyle="#00f7ff";
+    ctx.fill();
+    a.x+=a.dx;a.y+=a.dy;
+    if(a.x<0||a.x>w)a.dx*=-1;
+    if(a.y<0||a.y>h)a.dy*=-1;
+  });
+  requestAnimationFrame(anim);
+})();
+</script>
+
+</body>
+</html>
